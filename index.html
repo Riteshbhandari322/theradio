@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADS SCAN - Professional Ad Monitoring Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --success: #2ec4b6;
+            --warning: #ff9f1c;
+            --danger: #e71d36;
+            --dark: #1e1e2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --sidebar-width: 260px;
+            --header-height: 70px;
+            --transition: all 0.3s ease;
+            --border-radius: 12px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f7fb 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .login-header {
+            background: var(--primary);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .login-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            opacity: 0.9;
+        }
+
+        .login-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+
+        .btn-icon {
+            padding: 0.5rem;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--gray);
+        }
+
+        .btn-icon:hover {
+            background: #f1f5f9;
+            color: var(--primary);
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin: 1rem 0 1.5rem;
+        }
+
+        .forgot-password a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--dark);
+            color: white;
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0 0.5rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .menu-item {
+            padding: 0.9rem 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-item i {
+            font-size: 1.1rem;
+            width: 24px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background-color: white;
+            padding: 1.25rem 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .header h2 {
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Dashboard Content */
+        .welcome-banner {
+            background: linear-gradient(120deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .welcome-banner h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(67, 97, 238, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .stat-title {
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: white;
+            padding: 1.75rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .section-header h2 {
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        /* Filters */
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+        }
+
+        /* Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .data-table th, .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .data-table th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .data-table tr:hover {
+            background: #f8fafc;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 80px;
+                align-items: center;
+                padding: 1rem 0.5rem;
+            }
+            
+            .logo-text, .menu-text {
+                display: none;
+            }
+            
+            .main-content {
+                margin-left: 80px;
+            }
+            
+            .logo {
+                justify-content: center;
+                padding: 0 0 1rem;
+            }
+            
+            .menu-item {
+                justify-content: center;
+                padding: 1rem 0.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .filters {
+                grid-template-columns: 1fr;
+            }
+            
+            .data-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .sidebar {
+                width: 0;
+                padding: 0;
+                overflow: hidden;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>ADS SCAN</h1>
+                <p>Professional Ad Monitoring Platform</p>
+            </div>
+            <div class="login-body">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="email">Email / Username</label>
+                        <input type="text" id="email" class="form-control" placeholder="Enter your email or username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <div class="forgot-password">
+                        <a href="#">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard-container" style="display: none;">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-broadcast-tower"></i></div>
+                <div class="logo-text">
+                    <h1>ADS SCAN</h1>
+                    <p>Monitoring Platform</p>
+                </div>
+            </div>
+            
+            <ul class="menu">
+                <li class="menu-item active" data-target="dashboard-section">
+                    <i class="fas fa-home"></i>
+                    <span class="menu-text">Dashboard</span>
+                </li>
+                <li class="menu-item" data-target="ad-library">
+                    <i class="fas fa-photo-video"></i>
+                    <span class="menu-text">Ad Library</span>
+                </li>
+                <li class="menu-item" data-target="reports">
+                    <i class="fas fa-chart-line"></i>
+                    <span class="menu-text">Reports</span>
+                </li>
+                <li class="menu-item" data-target="profile">
+                    <i class="fas fa-user-cog"></i>
+                    <span class="menu-text">Profile & Settings</span>
+                </li>
+                <li class="menu-item" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="menu-text">Logout</span>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <h2>ADS SCAN Dashboard</h2>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span>Welcome, Radio Mirchi</span>
+                </div>
+            </div>
+            
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="content-section active">
+                <div class="welcome-banner">
+                    <h2>Welcome back, Radio Mirchi!</h2>
+                    <p>Here's your advertising performance overview</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-ad"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">1,247</div>
+                        <div class="stat-title">Total Ads Uploaded</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">24</div>
+                        <div class="stat-title">Latest Ads This Week</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-tv"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">8</div>
+                        <div class="stat-title">Channels Covered</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-microphone-alt"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">5</div>
+                        <div class="stat-title">Radio Stations</div>
+                    </div>
+                </div>
+                
+                <div class="recent-activity">
+                    <div class="section-header">
+                        <h2>Recent Ads</h2>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Upload New Ad
+                        </button>
+                    </div>
+                    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Ad Name</th>
+                                <th>Channel</th>
+                                <th>Upload Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Summer Sale Promotion</td>
+                                <td>Radio Mirchi</td>
+                                <td>dec 12, 2025</td>
+                                <td>
+                                    <button class="btn btn-icon">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                    <button class="btn btn-icon">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Monsoon Festival Offer</td>
+                                <td>Red FM</td>
+                                <td>dec 29, 2027</td>
+                                <td>
+                                    <button class="btn btn-icon">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                    <button class="btn btn-icon">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>New Product Launch</td>
+                                <td>Radio City</td>
+                                <td>dec 29, 2026</td>
+                                <td>
+                                    <button class="btn btn-icon">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                    <button class="btn btn-icon">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Ad Library Section -->
+            <div id="ad-library" class="content-section">
+                <div class="section-header">
+                    <h2>Ad Library</h2>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Upload New Ad
+                    </button>
+                </div>
+                
+                <div class="filters">
+                    <div class="form-group">
+                        <label>Date From</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Date To</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Channel/Station</label>
+                        <select class="form-control">
+                            <option>All Channels</option>
+                            <option>Radio Mirchi</option>
+                            <option>Red FM</option>
+                            <option>Radio City</option>
+                            <option>Big FM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>City</label>
+                        <select class="form-control">
+                            <option>All Cities</option>
+                            <option>Delhi</option>
+                            <option>Mumbai</option>
+                            <option>Chennai</option>
+                            <option>Bangalore</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Language</label>
+                        <select class="form-control">
+                            <option>All Languages</option>
+                            <option>Hindi</option>
+                            <option>English</option>
+                            <option>Regional</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Ad Name / Campaign</th>
+                            <th>Channel</th>
+                            <th>City</th>
+                            <th>Language</th>
+                            <th>Date & Time</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Summer Sale Promotion</td>
+                            <td>Radio Mirchi</td>
+                            <td>Delhi</td>
+                            <td>Hindi</td>
+                            <td>dec 12, 2026 10:30 AM</td>
+                            <td>
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Monsoon Festival Offer</td>
+                            <td>Red FM</td>
+                            <td>Mumbai</td>
+                            <td>English</td>
+                            <td>dec 29, 2025 4:30 PM</td>
+                            <td>
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>New Product Launch</td>
+                            <td>Radio City</td>
+                            <td>Bangalore</td>
+                            <td>English</td>
+                            <td> 2027</td>
+                            <td>
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>End of Season Sale</td>
+                            <td>Big FM</td>
+                            <td>Chennai</td>
+                            <td>Regional</td>
+                            <td>Jun 5, 2023 4:20 PM</td>
+                            <td>
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Reports Section -->
+            <div id="reports" class="content-section">
+                <div class="section-header">
+                    <h2>Reports</h2>
+                    <div>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-file-excel"></i> Export Excel
+                        </button>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-file-pdf"></i> Export PDF
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="filters">
+                    <div class="form-group">
+                        <label>Report Period</label>
+                        <select class="form-control">
+                            <option>Daily</option>
+                            <option>Weekly</option>
+                            <option>Monthly</option>
+                            <option>Custom Range</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date From</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Date To</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Channel</label>
+                        <select class="form-control">
+                            <option>All Channels</option>
+                            <option>Radio Mirchi</option>
+                            <option>Red FM</option>
+                            <option>Radio City</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Channel</th>
+                            <th>Ads Count</th>
+                            <th>Total Duration</th>
+                            <th>Performance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Jun 12, 2023</td>
+                            <td>Radio Mirchi</td>
+                            <td>24</td>
+                            <td>3h 45m</td>
+                            <td>
+                                <div class="progress" style="height: 8px; background: #f1f5f9; border-radius: 4px; width: 100px;">
+                                    <div style="height: 100%; width: 78%; background: var(--success); border-radius: 4px;"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Jun 12, 2023</td>
+                            <td>Red FM</td>
+                            <td>18</td>
+                            <td>2h 30m</td>
+                            <td>
+                                <div class="progress" style="height: 8px; background: #f1f5f9; border-radius: 4px; width: 100px;">
+                                    <div style="height: 100%; width: 65%; background: var(--success); border-radius: 4px;"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Jun 11, 2023</td>
+                            <td>Radio Mirchi</td>
+                            <td>22</td>
+                            <td>3h 15m</td>
+                            <td>
+                                <div class="progress" style="height: 8px; background: #f1f5f9; border-radius: 4px; width: 100px;">
+                                    <div style="height: 100%; width: 72%; background: var(--success); border-radius: 4px;"></div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Profile & Settings Section -->
+            <div id="profile" class="content-section">
+                <div class="section-header">
+                    <h2>Profile & Settings</h2>
+                </div>
+                
+                <div class="profile-card" style="background: white; padding: 1.5rem; border-radius: var(--border-radius);">
+                    <div class="profile-header" style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div class="user-avatar" style="width: 80px; height: 80px; font-size: 2rem;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <h3>Radio Mirchi</h3>
+                            <p>Premium Advertising Client</p>
+                            <p><i class="fas fa-envelope"></i> riteshkumarbhandari85@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-section" style="margin-bottom: 2rem;">
+                        <h3 style="margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #f1f5f9;">Change Password</h3>
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <input type="password" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm New Password</label>
+                            <input type="password" class="form-control">
+                        </div>
+                        <button class="btn btn-primary">Update Password</button>
+                    </div>
+                    
+                    <div class="profile-section">
+                        <h3 style="margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #f1f5f9;">Contact Support</h3>
+                        <p style="margin-bottom: 1rem;">Need help? Contact our support team</p>
+                        <p><i class="fas fa-envelope"></i> riteshkumarbhandari85@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> +91 7982910048</p>
+                        <p><i class="fas fa-clock"></i> Mon - sat, 8:30 AM - 6:30 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Login functionality
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation
+            if (email && password) {
+                // Hide login page, show dashboard
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'flex';
+            }
+        });
+        
+        // Menu navigation
+        document.querySelectorAll('.menu-item').forEach(item => {
+            if (item.id !== 'logout-btn') {
+                item.addEventListener('click', function() {
+                    const target = this.getAttribute('data-target');
+                    
+                    // Update active menu item
+                    document.querySelectorAll('.menu-item').forEach(i => {
+                        i.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Show target section
+                    document.querySelectorAll('.content-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    document.getElementById(target).classList.add('active');
+                });
+            }
+        });
+        
+        // Logout functionality
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            document.getElementById('login-page').style.display = 'flex';
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('login-form').reset();
+        });
+        
+        // Simulate play button functionality
+        document.querySelectorAll('.btn-icon .fa-play').forEach(playBtn => {
+            playBtn.addEventListener('click', function() {
+                alert('Playing advertisement...');
+            });
+        });
+        
+        // Simulate download button functionality
+        document.querySelectorAll('.btn-icon .fa-download').forEach(downloadBtn => {
+            downloadBtn.addEventListener('click', function() {
+                alert('Downloading advertisement...');
+            });
+        });
+    </script>
+</body>
+</html>
